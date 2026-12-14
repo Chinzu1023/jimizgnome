@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded',function(){walk(document.body);docu
 var P=CanvasRenderingContext2D.prototype;['fillText','strokeText','measureText'].forEach(function(f){var o=P[f];P[f]=function(t){var a=[].slice.call(arguments);a[0]=tr(t);return o.apply(this,a);};});
 })();
 </script>
-<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(r=>{try{r.update();}catch(e){}}).catch(()=>{});var __hadC=!!navigator.serviceWorker.controller,__rl=false;navigator.serviceWorker.addEventListener("controllerchange",()=>{if(__hadC&&!__rl){__rl=true;location.reload();}}));</script>
 </head>
 <body>
 <canvas id="gl"></canvas>
